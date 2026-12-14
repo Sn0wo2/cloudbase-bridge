@@ -150,6 +150,7 @@ m plugin options cloudbase-bridge '{"gatewayBaseUrl":"http://127.0.0.1:8787"}'
 | `maxConcurrency` | chat requests sent to the function at once per environment (image generation has its own lane). Keep 1 for new accounts | 1 |
 | `queueTimeoutMs` | how long a request may wait for a free slot before failing fast with `429 LOCAL_QUEUE_BUSY` instead of spinning; `0` means no limit | 90000 |
 | `rate_limit_fallback` | after two 429s, retry on another version of the same model: `deepseek-v4.1-flash-1017` ⇄ `deepseek-v4.1-flash`, `hy4` ⇄ `hy4-flash`, `hy4-preview` → `hy4` (`hy3` never switches, and nothing crosses families). It follows the models the function serves, not the ones ticked in Magpie; CloudBase gives each model its own resource pool. Also the **Switch model when rate-limited** toggle in the plugin panel | on |
+| `assumeReasoningLevels` | advertise catalog reasoning levels even when the deployed function does not list any in its ping reply; only enable this for a function you know accepts them | off |
 | `historyImages` | how many screenshots the agent read back through tools stay in the history; older ones become a one-line note. Images you attach yourself are always kept; `0` keeps them all | 2 |
 | `gatewayBaseUrl` | testing-only gateway URL override | unset |
 

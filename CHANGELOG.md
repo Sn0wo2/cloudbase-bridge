@@ -4,6 +4,10 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/) and the project uses
 [SemVer](https://semver.org/).
 
+## [Unreleased]
+
+- Slow streaming turns open the SSE reply after a 20 s grace window and send a keep-alive empty delta every 10 s, so a gateway with a first-token budget no longer drops a request that is still generating. Fast turns keep the previous one-shot behaviour, including error status codes; only an already-open slow stream reports failures as an in-band `{"error": ...}` frame.
+- Reasoning levels now fall back to a built-in catalog when a deployed `aiProxy` accepts `reasoning_effort` but does not list levels in its ping reply. This is opt-in (`assumeReasoningLevels` or `CLOUDBASE_BRIDGE_ASSUME_REASONING=1`); the default stays strict, so a function that does not advertise levels still answers `400` instead of failing upstream.
 ## [0.2.23] - 2026-12-20
 
 - Rate-limit model switching now covers Hunyuan 4: `hy4` ⇄ `hy4-flash`, and `hy4-preview` → `hy4` (its official successor). Switching stays within one model line: DeepSeek to DeepSeek, Hunyuan 4 to Hunyuan 4. `hy3` never switches (smaller context, no image input). The switch follows the models the deployed function serves, not the models ticked in Magpie; turn it off with **Switch model when rate-limited**.
